@@ -1,6 +1,7 @@
 # 🌐 Language / 语言选择
 - [English](#English)
 - [简体中文](#简体中文)
+- [한국어](#한국어)
 
 ---
 
@@ -173,3 +174,99 @@ sudo pacman -S libpulse gtk3 glib2 libx11 libxext libxrender libxrandr libxdamag
 - UniWindowController
 
 该项目缺乏进一步的测试和更新。请随时通过Pull Requests来贡献！
+
+---
+
+## 한국어
+
+> [!IMPORTANT]
+> 원본 저장소의 개발자는 대학 입시 준비로 2026년 9월 1일부터 2027년 6월 중순까지 프로젝트 유지보수를 일시 중단합니다.
+
+# Mate-Engine-Linux-Port
+
+shinyflvre의 [MateEngine](https://github.com/shinyflvre/Mate-Engine)을 Linux로 옮긴 **비공식 포트**입니다. 가벼운 인터페이스와 사용자 지정 VRM 모델을 지원하는 무료 Desktop Mate 대안입니다. Ubuntu 24.04 LTS와 Fedora 43에서 테스트되었습니다.
+
+![MateEngine Linux 실행 화면](https://raw.githubusercontent.com/Marksonthegamer/Mate-Engine-Linux-Port/refs/heads/main/Screenshot.png)
+
+### 설치
+
+1. [원본 저장소의 Releases](https://github.com/Marksonthegamer/Mate-Engine-Linux-Port/releases/)에서 미리 빌드된 버전을 내려받아 압축을 풉니다.
+2. 압축을 푼 폴더에서 `install.sh`를 실행합니다.
+3. 앱 메뉴에서 Mate Engine을 실행하거나 터미널에 `mateengine`을 입력합니다.
+
+KDE에서 배경이 검게 보이면 시스템 설정의 컴포지터 항목에서 **앱이 합성을 차단할 수 있도록 허용**(`Allow applications to block compositing`)을 끄세요.
+
+Arch Linux에서는 AUR 헬퍼인 `yay`로 설치할 수 있습니다.
+
+```bash
+yay -S mateengine
+```
+
+### 시스템 요구 사항
+
+- GNU/Linux 배포판
+- 화면 합성(compositing)을 지원하는 X11 데스크톱 환경(예: KDE, Xfce, GNOME)
+- 스왑 공간 1 GiB 이상(선택 사항)
+- PulseAudio 라이브러리 및 PipeWire를 오디오 서버로 사용하는 경우 `pipewire-pulse`
+- GTK 3, GLib, Ayatana AppIndicator, X11 라이브러리
+
+**Ubuntu 및 Debian 계열**
+
+```bash
+sudo apt install libpulse0 libgtk-3-0t64 libglib2.0-0t64 libayatana-appindicator3-1 libx11-6 libxext6 libxrender1 libxdamage1 libxcursor1 libxrandr2 libxcomposite1
+```
+
+**Fedora**
+
+```bash
+sudo dnf install pulseaudio-libs gtk3 glib2 libX11 libXext libXrender libXrandr libXdamage libXcursor libXcomposite libayatana-appindicator-gtk3
+```
+
+**Arch Linux**
+
+```bash
+sudo pacman -S libpulse gtk3 glib2 libx11 libxext libxrender libxrandr libxdamage libxcursor libxcomposite libayatana-appindicator
+```
+
+GNOME에서는 트레이 아이콘을 표시하려면 [AppIndicator and KStatusNotifierItem Support 확장](https://extensions.gnome.org/extension/615/appindicator-support/)이 필요합니다.
+
+### 소스에서 빌드
+
+1. 보안상 StandaloneFileBrowser 플러그인은 직접 컴파일합니다. 원문에서 안내하는 소스 경로는 `Plugins/Linux/StandaloneFileBrowser`입니다. 해당 경로에서 `make`를 실행한 뒤 생성된 `libStandaloneFileBrowser.so`를 `Assets/MATE ENGINE - Packages/StandaloneFileBrowser/Plugins/Linux/x86_64`에 복사합니다.
+2. Unity Hub에서 Unity **6000.2.6f2**를 설치합니다. CLI 스크립트는 `~/Unity/Hub/Editor/6000.2.6f2/Editor/Unity`를 사용합니다.
+
+#### 방법 1: Unity 에디터에서 빌드 (권장)
+
+Unity Hub에서 프로젝트를 열고 Unity 6000.2.6f2로 실행합니다. Player를 빌드할 때 실행 파일 이름을 `MateEngineX.x86_64`로 지정합니다. 처음 열 때는 에셋을 불러오는 데 시간이 걸릴 수 있습니다.
+
+#### 방법 2: 터미널에서 빌드 (권장하지 않음)
+
+프로젝트 루트에서 `build.sh`에 출력 경로를 인수로 넘겨 실행합니다. 이 방법은 빠른 빌드나 디버깅용이며, 결과물이 예상과 다르게 동작할 수 있습니다.
+
+### 주요 기능
+
+- 모델 표시, 알람, 화면 보호기, 치비 모드(이 기능들은 별도 라이브러리 없이 사용 가능)
+- 컷오프를 적용한 투명 배경 및 창 항상 위에 두기
+- 춤추기(실험적 기능, 소리를 내는 앱을 감지하려면 PulseAudio 또는 `pipewire-pulse` 필요)
+- AI 채팅: `llama-3.2-3b-instruct-q4_k_m.gguf`를 MateEngine 실행 파일과 같은 폴더에 둡니다. 파일 이름은 대소문자를 구분합니다.
+- 마우스 추적(손 잡기 및 시선 추적)
+- Discord RPC
+- 사용자 지정 VRM 가져오기
+- 중국어 간체 UI
+- 이벤트에 따라 표시되는 메시지
+- Windows 버전보다 적은 RAM 사용량(메모리 트리밍 적용)
+
+![Windows 버전과 Linux 포트의 RAM 사용량 비교](https://raw.githubusercontent.com/Marksonthegamer/Mate-Engine-Linux-Port/refs/heads/main/RAMComparition.png)
+
+### 알려진 문제
+
+- XWayland에서는 창에 달라붙기와 독에 앉기 기능이 작동하지 않습니다.
+- 모드가 정상적으로 로드되지 않습니다. 수정은 보류 중입니다.
+
+### 제거된 기능과 라이브러리
+
+- Steam API(Steam 창작마당 미지원)
+- NAudio
+- UniWindowController
+
+아직 더 많은 환경에서 테스트가 필요합니다. PR을 통한 기여를 환영합니다!
